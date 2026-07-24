@@ -97,7 +97,7 @@ The source checkout intentionally verifies built artifacts during its
 dependency install lets TypeScript become available; the explicit build and
 prepare commands then produce and verify the release files in that order.
 
-`@monolythium/core-sdk` is exact-pinned to the reviewed public `0.6.8` npm
+`@monolythium/core-sdk` is exact-pinned to the reviewed public `0.6.9` npm
 release. The release tarball, SBOM, checksum file, and keyless signature bundles
 are attached to the matching GitHub tag.
 

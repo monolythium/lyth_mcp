@@ -46,7 +46,7 @@
   "dependencies": {
     "@github/keytar": "7.10.6",
     "@modelcontextprotocol/sdk": "1.29.0",
-    "@monolythium/core-sdk": "0.6.8",
+    "@monolythium/core-sdk": "0.6.9",
     "zod": "3.25.76"
   },
   "devDependencies": {

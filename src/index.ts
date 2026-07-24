@@ -13,7 +13,7 @@
  * (mesh_submitTx) — the chain runs a plaintext mempool.
  *
  * Service-reward surface: charter_read / update_charter_draft /
- * service_score_per_cluster wrap the SDK 0.4.x Component-H (cluster
+ * service_score_per_cluster wrap the pinned SDK's Component-H (cluster
  * charters, Law §6.8) and Component-A (per-cluster ServiceScore) reads.
  */
 
@@ -23,6 +23,7 @@ import {
   clampPriorityTip,
   EXECUTION_UNIT_PRICE_SAFETY_MULTIPLIER,
   MIN_EXECUTION_UNIT_PRICE_LYTHOSHI,
+  TESTNET_69420,
   TRANSFER_DEFAULT_EXECUTION_UNIT_LIMIT,
   type ExecutionUnitPriceResponse,
 } from "@monolythium/core-sdk";
@@ -298,14 +299,12 @@ import {
   changenowRedactedConfig,
 } from "./changenow.js";
 
-const DEFAULT_CHAIN_ID = 69420;
-const DEFAULT_NETWORK = "testnet-69420";
+const DEFAULT_CHAIN_ID = TESTNET_69420.chain_id;
+const DEFAULT_NETWORK = TESTNET_69420.network;
 // Legacy profile: this path verifies chain ID but not genesis and is not a
 // Stele trust boundary. Use lyth-stele-mcp for genesis-verified Stele reads.
 // Override with LYTH_RPC_URLS only for explicitly managed legacy fleets.
-const DEFAULT_RPCS = [
-  "http://178.105.12.9:8545",
-];
+const DEFAULT_RPCS = TESTNET_69420.rpc.map((endpoint) => endpoint.url);
 
 const RPCS = (process.env.LYTH_RPC_URLS ?? process.env.LYTH_RPC_URL ?? "")
   .split(",")
@@ -1369,7 +1368,7 @@ async function submitPayload(
 }
 
 /**
- * Resolve sane per-unit fee parameters using the SDK 0.4.17 defaults: take
+ * Resolve sane per-unit fee parameters using the pinned SDK defaults: take
  * the live `lyth_executionUnitPrice` quote, apply the SDK safety multiplier
  * as headroom, clamp up to the SDK price floor, and clamp the priority tip
  * to the resolved cap (the plaintext path reverts FeeMismatch otherwise).
@@ -2667,7 +2666,7 @@ server.tool(
     if (!wallet) {
       return errorText(`wallet '${name}' not found`);
     }
-    // SDK 0.4.17 sane fee defaults (resolved from lyth_executionUnitPrice).
+    // Pinned SDK sane fee defaults (resolved from lyth_executionUnitPrice).
     const saneFee = await resolveSaneFee(endpoint);
     const gasLimit = saneFee.gasLimit;
     const fee = saneFee.maxFeePerGas;
@@ -3998,7 +3997,7 @@ server.tool(
       return errorText(`wallet '${walletName}' not found`);
     }
     const resolvedNonce = nonce ? parseFlexibleBigint(nonce) : parseQuantity(await rpcCall<string>(endpoint, "eth_getTransactionCount", [wallet.address, "latest"]));
-    // SDK 0.4.17 sane fee defaults: resolved from the live execution-unit
+    // Pinned SDK sane fee defaults: resolved from the live execution-unit
     // price, priority tip clamped to the max price. Caller overrides honored.
     const saneFee = await resolveSaneFee(endpoint, {
       gasLimit: gasLimit ? parseFlexibleBigint(gasLimit) : undefined,

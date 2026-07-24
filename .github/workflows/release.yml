@@ -156,7 +156,7 @@ jobs:
             ([.packages[] | select(.name == "lyth-mcp" and .versionInfo == $version)] | length == 1) and
             ([.packages[] | select(.name == "@github/keytar" and .versionInfo == "7.10.6")] | length == 1) and
             ([.packages[] | select(.name == "@modelcontextprotocol/sdk" and .versionInfo == "1.29.0")] | length >= 1) and
-            ([.packages[] | select(.name == "@monolythium/core-sdk" and .versionInfo == "0.6.8")] | length == 1) and
+            ([.packages[] | select(.name == "@monolythium/core-sdk" and .versionInfo == "0.6.9")] | length == 1) and
             ([.packages[] | select(.name == "node-addon-api" and .versionInfo == "8.9.0")] | length == 1) and
             ([.packages[] | select(.name == "zod" and .versionInfo == "3.25.76")] | length >= 1) and
             ([.packages[] | select(any(.externalRefs[]?;

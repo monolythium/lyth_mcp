@@ -11,7 +11,7 @@ import {
   type SteleOperatorFetchBoundaryOptions,
 } from "./operator-fetch.js";
 
-export const REQUIRED_CORE_SDK_VERSION = "0.6.8";
+export const REQUIRED_CORE_SDK_VERSION = "0.6.9";
 export const REQUIRED_STELE_META_NETWORK = "testnet";
 
 const HASH_32 = /^0x[0-9a-f]{64}$/u;

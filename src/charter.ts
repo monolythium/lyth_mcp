@@ -1,7 +1,7 @@
 /**
  * charter.ts — service-reward / cluster-economics surface for the MCP.
  *
- * Thin, wallet-safe wrappers over @monolythium/core-sdk 0.4.x Component-H
+ * Thin, wallet-safe wrappers over the pinned @monolythium/core-sdk Component-H
  * (cluster charters, Law §6.8) and Component-A (per-cluster ServiceScore)
  * reads, plus the `updateCharter` draft builder.
  *

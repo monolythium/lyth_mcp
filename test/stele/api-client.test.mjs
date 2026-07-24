@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { TESTNET_69420 } from "@monolythium/core-sdk";
 
 import {
   STELE_PRODUCTION_ORIGIN,
@@ -11,7 +12,7 @@ import {
   steleApiClientFromEnvironment,
 } from "../../dist/stele/api-client.js";
 
-const GENESIS = "0xe22733f4d7e013b93f0f825667fcf852cbf7ad1ca31a42a1bfcf1ab6d79c89a3";
+const GENESIS = TESTNET_69420.genesis_hash;
 const PRIVATE_LAN_ORIGIN = "http://10.23.45.67";
 const SECOND_PRIVATE_LAN_ORIGIN = "http://172.20.30.40";
 const delay = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds));
