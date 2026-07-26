@@ -18,7 +18,7 @@ import {
 
 const server = new McpServer({
   name: "lyth-dev-mcp",
-  version: "0.3.0",
+  version: "0.3.1",
 });
 
 assertNativeDevProfileOnly(nativeDevToolDescriptors.map((tool) => tool.name));

@@ -1,17 +1,17 @@
 {
   "name": "lyth-mcp",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "lockfileVersion": 3,
   "requires": true,
   "packages": {
     "": {
       "name": "lyth-mcp",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "license": "MIT",
       "dependencies": {
         "@github/keytar": "7.10.6",
         "@modelcontextprotocol/sdk": "1.29.0",
-        "@monolythium/core-sdk": "0.6.9",
+        "@monolythium/core-sdk": "0.6.10",
         "zod": "3.25.76"
       },
       "bin": {
@@ -535,9 +535,9 @@
       }
     },
     "node_modules/@monolythium/core-sdk": {
-      "version": "0.6.9",
-      "resolved": "https://registry.npmjs.org/@monolythium/core-sdk/-/core-sdk-0.6.9.tgz",
-      "integrity": "sha512-h2Codj5CQFSVBjsuf89d5Fs/n/R7BXyrAa3IPDamzLyREU29U4Wg5ocByjQgm4JzwnVVwRDXFRnGwqcPdJLx7A==",
+      "version": "0.6.10",
+      "resolved": "https://registry.npmjs.org/@monolythium/core-sdk/-/core-sdk-0.6.10.tgz",
+      "integrity": "sha512-BIPCG95P4GXFh6M1Fx4YypJ8Loxsv7VMO5b/GCms9Pjr8QZGD+9xci8FyuinF0fBKJfLSsFgCYMpTeOn7yBDaw==",
       "license": "Apache-2.0",
       "dependencies": {
         "@noble/ciphers": "2.2.0",

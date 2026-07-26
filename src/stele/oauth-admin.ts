@@ -34,7 +34,7 @@ import {
 } from "./oauth-refresh-lock.js";
 import type { SteleOAuthPublicStatus } from "./oauth-session-broker.js";
 
-const CLIENT_VERSION = "0.3.0";
+const CLIENT_VERSION = "0.3.1";
 const ACCESS_TOKEN_SAFETY_WINDOW_MS = 30_000;
 // DCR timestamps are whole seconds; tolerate only ordinary local/server clock skew.
 const REGISTRATION_CLOCK_SKEW_SECONDS = 60;

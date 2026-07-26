@@ -1,6 +1,6 @@
 {
   "name": "lyth-mcp",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Monolythium MCP server for live-chain reads and AI runbooks.",
   "license": "MIT",
   "type": "module",
@@ -46,7 +46,7 @@
   "dependencies": {
     "@github/keytar": "7.10.6",
     "@modelcontextprotocol/sdk": "1.29.0",
-    "@monolythium/core-sdk": "0.6.9",
+    "@monolythium/core-sdk": "0.6.10",
     "zod": "3.25.76"
   },
   "devDependencies": {

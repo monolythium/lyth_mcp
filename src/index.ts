@@ -561,7 +561,7 @@ async function rpcCall<T>(endpoint: string, method: string, params: unknown[] = 
       method: "POST",
       headers: {
         "content-type": "application/json",
-        "user-agent": "lyth-mcp/0.3.0",
+        "user-agent": "lyth-mcp/0.3.1",
       },
       body: JSON.stringify({
         jsonrpc: "2.0",
@@ -591,7 +591,7 @@ async function apiGet<T>(endpoint: string, path: string, query: Record<string, s
   }
   return withTimeout(async (signal) => {
     const res = await fetch(url, {
-      headers: { "user-agent": "lyth-mcp/0.3.0" },
+      headers: { "user-agent": "lyth-mcp/0.3.1" },
       signal,
     });
     const body = await res.json();
@@ -1793,7 +1793,7 @@ const policySchema = z.object({
 
 const server = new McpServer({
   name: "lyth-mcp",
-  version: "0.3.0",
+  version: "0.3.1",
 });
 
 const MCP_TOOL_NAMES = [
@@ -1954,7 +1954,7 @@ server.tool("mcp_self_check", "Check MCP install, config, stores, and RPC reacha
     checkedAt: new Date().toISOString(),
     package: {
       name: "lyth-mcp",
-      version: "0.3.0",
+      version: "0.3.1",
       root: PACKAGE_ROOT,
     },
     network: NETWORK,
