@@ -62,7 +62,7 @@ function registration(redirectUri = REDIRECT_URI) {
     client_name: "Lyth Stele MCP",
     scope: STELE_OAUTH_SCOPE,
     software_id: "com.monolythium.lyth-mcp.stele",
-    software_version: "0.3.0",
+    software_version: "0.3.1",
     client_id: CLIENT_ID,
     client_id_issued_at: NOW / 1_000,
     client_id_expires_at: NOW / 1_000 + 86_400,
@@ -734,7 +734,7 @@ test("interactive DCR timestamps and fixed client version are correlated before 
     },
     {
       name: "wrong fixed client version",
-      dcr: { software_version: "0.3.1" },
+      dcr: { software_version: "0.3.0" },
       accepted: false,
     },
   ]) {

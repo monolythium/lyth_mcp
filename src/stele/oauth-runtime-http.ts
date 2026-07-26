@@ -56,10 +56,10 @@ export class SteleOAuthRuntimeHttpClient implements SteleOAuthRuntimeTransport {
       1_024,
       262_144,
     );
-    if (!CANONICAL_SEMVER.test(options.clientVersion ?? "0.3.0")) {
+    if (!CANONICAL_SEMVER.test(options.clientVersion ?? "0.3.1")) {
       throw new SteleOAuthRuntimeHttpError("boundary");
     }
-    this.#clientVersion = options.clientVersion ?? "0.3.0";
+    this.#clientVersion = options.clientVersion ?? "0.3.1";
   }
 
   async refresh(input: {

@@ -70,17 +70,17 @@ The MCP is allowed to help. The user controls funding, policy, passphrases, and 
 
 ## Install
 
-Install the reviewed `v0.3.0` release artifact from GitHub:
+Install the reviewed `v0.3.1` release artifact from GitHub:
 
 ```bash
-npm install --global https://github.com/monolythium/lyth_mcp/releases/download/v0.3.0/lyth-mcp-0.3.0.tgz
+npm install --global https://github.com/monolythium/lyth_mcp/releases/download/v0.3.1/lyth-mcp-0.3.1.tgz
 ```
 
 For source development, clone the exact tag instead of installing a mutable
 default branch:
 
 ```bash
-git clone --branch v0.3.0 --depth 1 https://github.com/monolythium/lyth_mcp.git
+git clone --branch v0.3.1 --depth 1 https://github.com/monolythium/lyth_mcp.git
 ```
 
 From this repository:
@@ -97,7 +97,7 @@ The source checkout intentionally verifies built artifacts during its
 dependency install lets TypeScript become available; the explicit build and
 prepare commands then produce and verify the release files in that order.
 
-`@monolythium/core-sdk` is exact-pinned to the reviewed public `0.6.8` npm
+`@monolythium/core-sdk` is exact-pinned to the reviewed public `0.6.10` npm
 release. The release tarball, SBOM, checksum file, and keyless signature bundles
 are attached to the matching GitHub tag.
 
@@ -151,7 +151,7 @@ lyth-stele-auth logout
 
 The registration, access token, and rotating refresh token are kept together under service `com.monolythium.stele.oauth-session` and account `hosted-mcp-v1:production` in the native OS credential store. That account is separate from the dedicated agent seed service. No token, client ID, callback, PKCE value, or authorization code is written to a plaintext state file, accepted through the environment or CLI, or included in status output. `logout` revokes the refresh-token family before deleting the native credential and preserves local state when revocation cannot be confirmed.
 
-The runtime session broker can return a current bearer token to a future authenticated Stele transport and serializes refresh-token rotation across local processes. It cannot launch a browser, dynamically register a client, recover `invalid_client`, access seed custody or SDK crypto, sign, submit, or broadcast. This `v0.3.0` slice intentionally adds no MCP tools and does not yet connect the three-tool local profile to private hosted-MCP draft reads. `reauth_required` means an expired or invalid local grant needs another interactive `login`; it does not expose client or token metadata.
+The runtime session broker can return a current bearer token to a future authenticated Stele transport and serializes refresh-token rotation across local processes. It cannot launch a browser, dynamically register a client, recover `invalid_client`, access seed custody or SDK crypto, sign, submit, or broadcast. This `v0.3.1` slice intentionally adds no MCP tools and does not yet connect the three-tool local profile to private hosted-MCP draft reads. `reauth_required` means an expired or invalid local grant needs another interactive `login`; it does not expose client or token metadata.
 
 Cross-process rotation uses a kernel-owned listener bound exclusively to literal `127.0.0.1` on the pinned private-range port `49371`; it accepts no data and immediately destroys connections. The listener is held before any credential read and through the complete refresh/write operation, and the kernel releases it if the process dies. An unrelated local process already using that port makes authentication fail closed as busy. Because the port is host-wide, another local user can delay authentication by occupying it; this is an availability-only boundary and grants no credential or wallet access.
 

@@ -68,7 +68,7 @@ const registration = {
   client_name: "Lyth Stele MCP",
   scope: STELE_OAUTH_SCOPE,
   software_id: "com.monolythium.lyth-mcp.stele",
-  software_version: "0.3.0",
+  software_version: "0.3.1",
   client_id: CLIENT_ID,
   client_id_issued_at: 1_700_000_000,
   client_id_expires_at: 1_700_086_400,
@@ -194,7 +194,7 @@ test("loopback redirect registration rejects noncanonical URL spellings", () => 
 test("the HTTP boundary verifies exact metadata and emits strict native public-client shapes", async () => {
   const calls = [];
   const client = new SteleOAuthHttpClient({
-    clientVersion: "0.3.0",
+    clientVersion: "0.3.1",
     async fetchImpl(url, init) {
       calls.push({ url: String(url), init });
       if (url === STELE_OAUTH_ENDPOINTS.metadata) return responseAt(json({ ...serverMetadata, metadata_extension: true }), url);
@@ -235,7 +235,7 @@ test("the HTTP boundary verifies exact metadata and emits strict native public-c
     client_name: "Lyth Stele MCP",
     scope: STELE_OAUTH_SCOPE,
     software_id: "com.monolythium.lyth-mcp.stele",
-    software_version: "0.3.0",
+    software_version: "0.3.1",
   });
   for (const { init } of calls) {
     assert.equal(init.credentials, "omit");
@@ -287,9 +287,9 @@ test("admin and runtime HTTP token boundaries reject identical access and refres
 });
 
 test("HTTP construction accepts only canonical numeric semantic client versions", () => {
-  assert.doesNotThrow(() => new SteleOAuthHttpClient({ clientVersion: "0.3.0" }));
-  assert.doesNotThrow(() => new SteleOAuthRuntimeHttpClient({ clientVersion: "0.3.0" }));
-  for (const clientVersion of ["", "v0.3.0", "00.3.0", "0.03.0", "0.3", "0.3.0+local", "0.3.0-beta"]) {
+  assert.doesNotThrow(() => new SteleOAuthHttpClient({ clientVersion: "0.3.1" }));
+  assert.doesNotThrow(() => new SteleOAuthRuntimeHttpClient({ clientVersion: "0.3.1" }));
+  for (const clientVersion of ["", "v0.3.1", "00.3.1", "0.03.0", "0.3", "0.3.1+local", "0.3.1-beta"]) {
     assert.throws(
       () => new SteleOAuthHttpClient({ clientVersion }),
       (error) => error instanceof SteleOAuthHttpError && error.code === "boundary",
@@ -365,7 +365,7 @@ test("protocol errors retain only their machine code and response policy failure
 
 test("DCR correlates the configured software version and approved duplicate no-store directives", async () => {
   const mismatched = new SteleOAuthHttpClient({
-    clientVersion: "0.3.0",
+    clientVersion: "0.3.1",
     async fetchImpl(url) { return responseAt(json({ ...registration, software_version: "9.9.9" }, 201), url); },
   });
   await assert.rejects(mismatched.register(REDIRECT_URI), (error) => error.code === "boundary");

@@ -56,7 +56,7 @@ test("operator discovery fetch permits only exact pinned registry endpoints", as
     for (const untrusted of [
       `${endpoint}/`,
       `${endpoint}?next=https://evil.example`,
-      endpoint.replace("http://", "https://"),
+      endpoint.replace("https://", "http://"),
       "http://127.0.0.1:8545",
       new URL(endpoint),
     ]) {

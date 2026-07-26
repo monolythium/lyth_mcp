@@ -55,7 +55,7 @@ export class SteleOAuthHttpClient implements SteleOAuthProtocol {
       1_024,
       262_144,
     );
-    this.#clientVersion = options.clientVersion ?? "0.3.0";
+    this.#clientVersion = options.clientVersion ?? "0.3.1";
   }
 
   async verifyMetadata(): Promise<void> {

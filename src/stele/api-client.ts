@@ -259,7 +259,7 @@ export class SteleApiClient implements SteleApiReader {
           headers: {
             accept: "application/json",
             "accept-encoding": "identity",
-            "user-agent": "lyth-stele-mcp/0.3.0",
+            "user-agent": "lyth-stele-mcp/0.3.1",
           },
           cache: "no-store",
           credentials: "omit",
