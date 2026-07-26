@@ -151,12 +151,13 @@ jobs:
           set -euo pipefail
           ARCHIVE="lyth-mcp-${VERSION}.tgz"
           SBOM="lyth-mcp-${VERSION}.spdx.json"
-          jq -e --arg version "$VERSION" '
+          SDK_VERSION=$(node -p 'require("./package.json").dependencies["@monolythium/core-sdk"]')
+          jq -e --arg version "$VERSION" --arg sdk_version "$SDK_VERSION" '
             (.spdxVersion | startswith("SPDX-")) and
             ([.packages[] | select(.name == "lyth-mcp" and .versionInfo == $version)] | length == 1) and
             ([.packages[] | select(.name == "@github/keytar" and .versionInfo == "7.10.6")] | length == 1) and
             ([.packages[] | select(.name == "@modelcontextprotocol/sdk" and .versionInfo == "1.29.0")] | length >= 1) and
-            ([.packages[] | select(.name == "@monolythium/core-sdk" and .versionInfo == "0.6.9")] | length == 1) and
+            ([.packages[] | select(.name == "@monolythium/core-sdk" and .versionInfo == $sdk_version)] | length == 1) and
             ([.packages[] | select(.name == "node-addon-api" and .versionInfo == "8.9.0")] | length == 1) and
             ([.packages[] | select(.name == "zod" and .versionInfo == "3.25.76")] | length >= 1) and
             ([.packages[] | select(any(.externalRefs[]?;
