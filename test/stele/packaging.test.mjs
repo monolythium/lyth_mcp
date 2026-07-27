@@ -38,11 +38,11 @@ const steleRuntimeModules = [
 test("the public package exact-pins the reviewed SDK release", async () => {
   const packageJson = JSON.parse(await readFile(resolve(root, "package.json"), "utf8"));
   const lock = JSON.parse(await readFile(resolve(root, "npm-shrinkwrap.json"), "utf8"));
-  assert.equal(packageJson.dependencies["@monolythium/core-sdk"], "0.6.10");
+  assert.equal(packageJson.dependencies["@monolythium/core-sdk"], "0.6.11");
   assert.equal(packageJson.dependencies["@github/keytar"], "7.10.6");
-  assert.equal(lock.packages[""].dependencies["@monolythium/core-sdk"], "0.6.10");
+  assert.equal(lock.packages[""].dependencies["@monolythium/core-sdk"], "0.6.11");
   assert.equal(lock.packages[""].dependencies["@github/keytar"], "7.10.6");
-  assert.equal(lock.packages["node_modules/@monolythium/core-sdk"].version, "0.6.10");
+  assert.equal(lock.packages["node_modules/@monolythium/core-sdk"].version, "0.6.11");
   assert.equal(lock.packages["node_modules/@github/keytar"].version, "7.10.6");
   assert.equal(packageJson.version, "0.3.1");
   assert.equal(lock.version, "0.3.1");
@@ -174,7 +174,7 @@ test("the installed package has a deterministic closure and only three Stele too
   for (const expected of [
     "@github/keytar@7.10.6",
     "@modelcontextprotocol/sdk@1.29.0",
-    "@monolythium/core-sdk@0.6.10",
+    "@monolythium/core-sdk@0.6.11",
     "lyth-mcp@0.3.1",
     "node-addon-api@8.9.0",
     "zod@3.25.76",
