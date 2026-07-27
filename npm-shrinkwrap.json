@@ -11,7 +11,7 @@
       "dependencies": {
         "@github/keytar": "7.10.6",
         "@modelcontextprotocol/sdk": "1.29.0",
-        "@monolythium/core-sdk": "0.6.10",
+        "@monolythium/core-sdk": "0.6.11",
         "zod": "3.25.76"
       },
       "bin": {
@@ -535,9 +535,9 @@
       }
     },
     "node_modules/@monolythium/core-sdk": {
-      "version": "0.6.10",
-      "resolved": "https://registry.npmjs.org/@monolythium/core-sdk/-/core-sdk-0.6.10.tgz",
-      "integrity": "sha512-BIPCG95P4GXFh6M1Fx4YypJ8Loxsv7VMO5b/GCms9Pjr8QZGD+9xci8FyuinF0fBKJfLSsFgCYMpTeOn7yBDaw==",
+      "version": "0.6.11",
+      "resolved": "https://registry.npmjs.org/@monolythium/core-sdk/-/core-sdk-0.6.11.tgz",
+      "integrity": "sha512-J35DCDc0OjsGOVHR045SvfKsJBXTIoXu8FNZ6UteVXYtS8C/81m9mkK4pxGLrwkYTQyR5fonlti/RcBJ0TZtWg==",
       "license": "Apache-2.0",
       "dependencies": {
         "@noble/ciphers": "2.2.0",
