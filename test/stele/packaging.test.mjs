@@ -44,9 +44,9 @@ test("the public package exact-pins the reviewed SDK release", async () => {
   assert.equal(lock.packages[""].dependencies["@github/keytar"], "7.10.6");
   assert.equal(lock.packages["node_modules/@monolythium/core-sdk"].version, "0.6.11");
   assert.equal(lock.packages["node_modules/@github/keytar"].version, "7.10.6");
-  assert.equal(packageJson.version, "0.3.1");
-  assert.equal(lock.version, "0.3.1");
-  assert.equal(lock.packages[""].version, "0.3.1");
+  assert.equal(packageJson.version, "0.3.2");
+  assert.equal(lock.version, "0.3.2");
+  assert.equal(lock.packages[""].version, "0.3.2");
   assert.equal(packageJson.engines.node, ">=22.22.0");
   assert.equal(lock.packages[""].engines.node, ">=22.22.0");
   assert.equal(packageJson.bin["lyth-stele-mcp"], "dist/stele_index.js");
@@ -175,7 +175,7 @@ test("the installed package has a deterministic closure and only three Stele too
     "@github/keytar@7.10.6",
     "@modelcontextprotocol/sdk@1.29.0",
     "@monolythium/core-sdk@0.6.11",
-    "lyth-mcp@0.3.1",
+    "lyth-mcp@0.3.2",
     "node-addon-api@8.9.0",
     "zod@3.25.76",
   ]) {
